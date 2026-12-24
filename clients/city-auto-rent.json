@@ -1,0 +1,23 @@
+{
+  "name": "City Auto Rent",
+  "cityIn": "в Астане",
+  "color": "#2a63c9",
+  "whatsapp": "77710205454",
+  "phones": [
+    "8 771 020 54 54"
+  ],
+  "address": "Астана, пр. Бауыржана Момышулы, 2",
+  "map": "https://2gis.kz/astana/firm/70000001113299037",
+  "instagram": "city_auto_rent__car_rental",
+  "email": "sityautorent@gmail.com",
+  "contactsTitle": "На связи круглосуточно",
+  "about": "Аренда с водителем и без, чем дольше срок, тем ниже цена",
+  "priceNote": "Цены за 1–2 суток из прайса компании, при долгой аренде дешевле",
+  "cars": {
+    "accent": 20000,
+    "creta": 22000,
+    "sonata": 30000,
+    "tucson-2019": 30000,
+    "tucson-2022": 35000
+  }
+}

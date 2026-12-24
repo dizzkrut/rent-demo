@@ -1,0 +1,26 @@
+{
+  "name": "Rent Car Vibe",
+  "cityIn": "в Астане",
+  "color": "#e01e2b",
+  "whatsapp": "77076660397",
+  "phones": [
+    "8 707 666 03 97"
+  ],
+  "deposit": false,
+  "address": "Астана, ул. Райымбек батыра, 54",
+  "map": "https://2gis.kz/astana/firm/70000001111726191",
+  "instagram": "arendaavto_astanaa",
+  "contactsTitle": "На связи круглосуточно",
+  "about": "Без депозита и залога, оформление за 10 минут",
+  "priceNote": "Цены за сутки из Instagram компании",
+  "cars": {
+    "accent": 18000,
+    "elantra": 23000,
+    "camry70": 30000,
+    "k5": 30000,
+    "sonata": 30000
+  },
+  "terms": {
+    "pay": "Без депозита и залога. Способы оплаты уточните у менеджера в WhatsApp."
+  }
+}
