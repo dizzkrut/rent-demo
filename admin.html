@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" class="wait">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админка (демо)</title>
+  <link rel="icon" href="data:,">
+  <style>html{background:#0a0a0b}.wait body{visibility:hidden;animation:0s 4s forwards open}.wait *{transition:none!important}@keyframes open{to{visibility:visible}}</style>
+  <script type="module" crossorigin src="./assets/admin-nq_8ZG3w.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/page-CGN52P3J.js">
+  <link rel="stylesheet" crossorigin href="./assets/page-p14sdMVz.css">
+  <link rel="stylesheet" crossorigin href="./assets/admin-bsx6IWF4.css">
+</head>
+<body class="admin">
+  <p class="demo">Демо-версия: правки видны только в этом браузере, другие посетители сайта их не увидят.</p>
+  <header class="top">
+    <a class="logo" href="./" aria-label="На сайт"></a>
+    <a class="phone" id="siteLink" href="./" target="rent-site">Открыть сайт</a>
+  </header>
+
+  <main class="desk">
+    <section>
+      <div class="desk-head">
+        <h1>Акции</h1>
+        <button class="cta" id="addPromo" type="button">Добавить акцию</button>
+      </div>
+      <ul class="rows" id="promoRows"></ul>
+    </section>
+    <section>
+      <div class="desk-head">
+        <h1>Машины <span id="carCount"></span></h1>
+        <button class="cta" id="addCar" type="button">Добавить машину</button>
+      </div>
+      <label class="search">Поиск <input type="search" id="search" autocomplete="off"></label>
+      <ul class="rows" id="carRows"></ul>
+    </section>
+    <button class="link" id="reset" type="button">Вернуть как было</button>
+  </main>
+  <p id="toast" role="status" popover="manual"></p>
+
+  <dialog id="carDialog" aria-labelledby="carTitle">
+    <form id="carForm">
+      <h2 id="carTitle" tabindex="-1" autofocus></h2>
+      <div class="pair">
+        <label>Марка <input name="brand" list="brands" required maxlength="30" autocomplete="off"></label>
+        <label>Модель <input name="model" required maxlength="40" autocomplete="off"></label>
+        <label>Год <input name="year" type="number" min="1990" max="2100" inputmode="numeric"></label>
+        <label>Класс <select name="class"></select></label>
+        <label>Цена за сутки, ₸ <input name="price" type="number" min="1000" max="9999999" inputmode="numeric" required></label>
+        <label>Кузов <input name="body" maxlength="30" autocomplete="off"></label>
+      </div>
+      <datalist id="brands"></datalist>
+      <label>Описание <textarea name="text" rows="3" maxlength="400"></textarea></label>
+      <div class="photo-pick">
+        <div id="preview"></div>
+        <label class="file">Выбрать фото <input type="file" id="photo" accept="image/*"></label>
+      </div>
+      <button class="cta" type="submit">Сохранить</button>
+      <button class="step close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </form>
+  </dialog>
+
+  <dialog id="promoDialog" aria-labelledby="promoTitle">
+    <form id="promoForm">
+      <h2 id="promoTitle" tabindex="-1" autofocus></h2>
+      <label>Заголовок <input name="title" required maxlength="80" autocomplete="off"></label>
+      <label>Текст <textarea name="text" rows="3" maxlength="300"></textarea></label>
+      <label>Машина <select name="car"></select></label>
+      <div class="pair">
+        <label>Скидка, % <input name="discount" type="number" min="0" max="90" step="1" value="0" inputmode="numeric" required></label>
+        <label>Срок <select name="term"></select></label>
+      </div>
+      <p class="note" id="promoNote"></p>
+      <button class="cta" type="submit">Сохранить</button>
+      <button class="step close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </form>
+  </dialog>
+
+  <dialog id="ask" aria-labelledby="askText">
+    <p id="askText"></p>
+    <div class="pair"><button class="second" type="button" id="askNo">Отмена</button><button class="cta" type="button" id="askYes"></button></div>
+  </dialog>
+
+</body>
+</html>

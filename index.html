@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru" class="wait">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="3D-гараж, каталог с ценами и готовая заявка в WhatsApp.">
+  <meta property="og:title" content="Пример сайта для проката авто">
+  <meta property="og:description" content="3D-гараж, каталог с ценами и готовая заявка в WhatsApp.">
+  <title>Пример сайта для проката авто</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.500v15L16 31 3 23.500v-15z' fill='%23f2440d'/%3E%3C/svg%3E">
+  <style>html{background:#0a0a0b}.wait body{visibility:hidden;animation:0s 4s forwards open}.wait *{transition:none!important}@keyframes open{to{visibility:visible}}</style>
+  <script type="module" crossorigin src="./assets/index-R8NZ91J1.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/page-CGN52P3J.js">
+  <link rel="stylesheet" crossorigin href="./assets/page-p14sdMVz.css">
+</head>
+<body>
+  <p class="demo">&nbsp;</p>
+
+  <header class="top">
+    <a class="logo" href="#garage" aria-label="В начало"></a>
+    <nav aria-label="Разделы">
+      <a href="#garage">Гараж</a>
+      <a href="#fleet">Автопарк</a>
+      <a href="#terms">Условия</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" id="topPhone" hidden></a>
+  </header>
+
+  <main>
+    <section class="garage" id="garage" aria-label="3D-гараж">
+      <div class="stage">
+        <canvas id="scene" aria-label="3D-модель машины, её можно вращать"></canvas>
+        <img id="fallback" src="data:," alt="">
+      </div>
+      <div class="ui">
+        <div class="title">
+          <h1>Прокат авто</h1>
+          <h2 aria-live="polite"><span id="brand"></span><b id="model"></b></h2>
+          <p id="trim"></p>
+          <p class="hint">Покрутите машину и поменяйте цвет</p>
+        </div>
+
+        <div class="nav" role="group" aria-label="Выбор машины">
+          <button class="arrow" id="prev" type="button" aria-label="Предыдущая машина"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+          <span id="counter"></span>
+          <button class="arrow" id="next" type="button" aria-label="Следующая машина"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+          <div id="thumbs"></div>
+        </div>
+
+        <div class="panel">
+          <ul id="stats"></ul>
+          <div class="paint">
+            <p>Цвет: <span id="colorName"></span></p>
+            <div id="colors"></div>
+            <p class="color-note">Цвета для примера, уточните наличие</p>
+          </div>
+          <div class="deal">
+            <div><span id="price"></span> <small>за сутки, ориентировочно</small></div>
+            <button class="cta" id="book" type="button">Забронировать</button>
+          </div>
+        </div>
+        <p id="status" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="block" id="promos" hidden>
+      <div class="head"><h2>Акции</h2></div>
+      <ul id="promoList"></ul>
+    </section>
+
+    <section class="block" id="fleet">
+      <div class="head">
+        <h2>Автопарк и цены</h2>
+        <p id="fleetNote"></p>
+      </div>
+      <div id="fClass" role="group" aria-label="Класс машины"></div>
+      <div class="filters">
+        <label>Марка <select id="fBrand"></select></label>
+        <label>Год <select id="fYear"></select></label>
+        <label>Цена за сутки <select id="fPrice"></select></label>
+        <label>Сначала <select id="fSort">
+          <option value="cheap">дешевле</option>
+          <option value="dear">дороже</option>
+          <option value="fresh">новее</option>
+        </select></label>
+      </div>
+      <div class="bar">
+        <p id="count" role="status"></p>
+        <button class="link" id="fReset" type="button" hidden>Сбросить фильтры</button>
+        <button class="link" id="showAll" type="button" aria-expanded="false">Показать все</button>
+        <button class="step" id="slidePrev" type="button" aria-label="Листать назад"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="step" id="slideNext" type="button" aria-label="Листать вперёд"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <ul id="list"></ul>
+      <p id="nothing" hidden>Таких машин в каталоге нет. <button class="link" id="fReset2" type="button">Сбросить фильтры</button></p>
+      <p class="note" id="priceNote"></p>
+    </section>
+
+    <section class="block" id="terms">
+      <div class="head">
+        <h2>Условия проката</h2>
+        <p id="termsNote"></p>
+      </div>
+      <div class="terms">
+        <div class="need">
+          <h3>Что нужно</h3>
+          <ul id="need"></ul>
+          <h3>Оплата</h3>
+          <p id="pay"></p>
+          <h3>Нельзя</h3>
+          <p id="forbidden"></p>
+        </div>
+        <dl class="limits" id="limits"></dl>
+      </div>
+    </section>
+
+    <section class="block" id="contacts">
+      <div class="contacts">
+        <div>
+          <h2 id="contactsTitle"></h2>
+          <p id="about"></p>
+          <div id="phones"></div>
+        </div>
+        <address></address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <details><summary>Авторы фотографий</summary><ul id="credits"></ul></details>
+    <a id="adminLink" href="admin.html">Админка (демо)</a>
+  </footer>
+
+  <dialog id="car" aria-labelledby="carName">
+    <div class="viewer">
+      <div class="shot"><div id="carPhoto"></div><p id="carCredit"></p></div>
+      <div class="info">
+        <h2 id="carName" tabindex="-1" autofocus></h2>
+        <p id="carText"></p>
+        <dl id="carFacts"></dl>
+        <p class="car-price"><b id="carPrice"></b> <small>за сутки, ориентировочно</small></p>
+        <button class="cta" id="carBook" type="button">Забронировать</button>
+        <button class="second" id="carLook" type="button">Смотреть в 3D</button>
+      </div>
+      <div class="turn">
+        <button class="step" id="carPrev" type="button" aria-label="Предыдущая машина"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <span id="carPlace"></span>
+        <button class="step" id="carNext" type="button" aria-label="Следующая машина"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <button class="step close" id="carClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="booking" aria-labelledby="bookingTitle">
+    <form id="bookingForm">
+      <h2 id="bookingTitle" tabindex="-1" autofocus>Заявка</h2>
+      <label>Машина <select id="carSelect"></select></label>
+      <div class="pick" role="group" aria-label="День получения">
+        <p>Забрать <b id="fromText" aria-live="polite"></b></p>
+        <button class="step" id="earlier" type="button" aria-label="Более ранние даты"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="step" id="later" type="button" aria-label="Более поздние даты"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        <div class="cells" id="days"></div>
+      </div>
+      <div class="pick" role="group" aria-label="Срок проката">
+        <p>На срок <b id="termText" aria-live="polite"></b></p>
+        <button class="step" id="less" type="button" aria-label="На сутки меньше"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="step" id="more" type="button" aria-label="На сутки больше"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <div class="cells" id="terms7"></div>
+      </div>
+      <p id="total"></p>
+      <p id="message"></p>
+      <button class="cta" type="submit">Открыть WhatsApp</button>
+      <p class="note">Сообщение уже готово, останется нажать «Отправить»</p>
+      <button class="step" id="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </form>
+  </dialog>
+
+</body>
+</html>
