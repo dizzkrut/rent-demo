@@ -1,7 +1,28 @@
 {
   "name": "Elite Auto",
   "cityIn": "в Астане",
-  "color": "#f2c21a",
+  "color": "#d9a84a",
+  "bg": "#0b0907",
+  "logo": {
+    "style": "serif",
+    "text": "ELITE AUTO",
+    "sub": "Прокат авто",
+    "mark": {
+      "box": "0 0 41 63",
+      "path": "M2.7 16V2.7H28V48.5H2.7V25.3H13.5M38.2 27.8V13.3H13.5V60H38.2V46M28 36.7H40.8"
+    }
+  },
+  "perks": [
+    "Рейтинг 5 в 2ГИС",
+    "От 18 000 ₸ за сутки",
+    "Адрес: ул. Кумкент, 4"
+  ],
+  "garage": [
+    "camry70",
+    "camry55",
+    "sonata"
+  ],
+  "account": true,
   "whatsapp": "77785158925",
   "phones": [
     "8 778 515 89 25",

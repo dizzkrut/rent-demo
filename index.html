@@ -11,9 +11,9 @@
   <title>Пример сайта для проката авто</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.500v15L16 31 3 23.500v-15z' fill='%23f2440d'/%3E%3C/svg%3E">
   <style>html{background:#0a0a0b}.wait body{visibility:hidden;animation:0s 4s forwards open}.wait *{transition:none!important}@keyframes open{to{visibility:visible}}</style>
-  <script type="module" crossorigin src="./assets/index-8EJu1Ftb.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/page-CobUyQQV.js">
-  <link rel="stylesheet" crossorigin href="./assets/page-ElxEA0vS.css">
+  <script type="module" crossorigin src="./assets/index-CNSMC-x6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/page-DSL-OOZG.js">
+  <link rel="stylesheet" crossorigin href="./assets/page-CqSwzewK.css">
 </head>
 <body>
   <p class="demo">&nbsp;</p>
@@ -27,6 +27,7 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="phone" id="topPhone" hidden></a>
+    <button class="account-open" id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span>Кабинет</span></button>
   </header>
 
   <main>
@@ -178,6 +179,25 @@
       <p class="note">Сообщение уже готово, останется нажать «Отправить»</p>
       <button class="step" id="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </form>
+  </dialog>
+
+  <dialog id="account" aria-labelledby="accountTitle">
+    <h2 id="accountTitle" tabindex="-1" autofocus>Регистрация</h2>
+    <form id="signup" autocomplete="off">
+      <label>Имя <input name="name" required maxlength="40" pattern=".*\S.*" title="Введите имя"></label>
+      <label>Номер телефона <input name="phone" type="tel" required maxlength="20" placeholder="8 701 123 45 67"></label>
+      <!-- type="text" со звёздочками: браузер не предложит сохранить пароль из демо -->
+      <label>Пароль <input class="secret" name="secret" type="text" required minlength="4" maxlength="40" spellcheck="false" autocapitalize="off"></label>
+      <button class="cta" type="submit">Создать кабинет</button>
+      <p class="note">Это демо. Имя и номер останутся только в этом браузере, пароль нигде не сохранится. Настоящий пароль не вводите.</p>
+    </form>
+    <div id="cabinet" hidden>
+      <p id="who"></p>
+      <ul id="requests"></ul>
+      <p class="note">Это демо: заявки видны только в этом браузере, статусы для примера.</p>
+      <button class="second" id="signOut" type="button">Выйти и стереть данные</button>
+    </div>
+    <button class="step close" id="accountClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </dialog>
 
 </body>
